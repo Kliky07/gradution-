@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🎓 هدية التخرج - ظرف سحري مع صور الفرح</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #2a2a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cairo', 'Segoe UI', 'Georgia', serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* خلفية بنجوم كلاسيكية */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 5% 10%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 12% 25%, #c4bcac, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 18% 42%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 25% 58%, #c4bcac, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 32% 73%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 40% 88%, #c4bcac, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 48% 15%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 55% 35%, #c4bcac, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 62% 52%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 70% 68%, #c4bcac, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 78% 82%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 85% 95%, #c4bcac, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 92% 20%, #b8b0a0, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 45% 5%, #b8b0a0, rgba(0,0,0,0));
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* نجوم ذهبية إضافية */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 8% 35%, #d4b87a, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 22% 72%, #e6c88a, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 38% 18%, #d4b87a, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 52% 55%, #e6c88a, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 68% 42%, #d4b87a, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 82% 78%, #e6c88a, rgba(0,0,0,0));
+  background-size: 200px 200px;
+  background-repeat: repeat;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* الحاوية الرئيسية */
+.scene {
+  position: relative;
+  width: 560px;
+  height: 700px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ============= الظرف المقفل مع شريط أحمر ============= */
+.envelope {
+  position: absolute;
+  width: 400px;
+  height: 280px;
+  background: #e8d5b5;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  z-index: 20;
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  cursor: pointer;
+}
+
+/* غطاء الظرف (المثلث) */
+.envelope::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 200px solid transparent;
+  border-right: 200px solid transparent;
+  border-top: 140px solid #f5e6c8;
+  z-index: 21;
+  transition: all 0.5s ease;
+}
+
+/* الشريط الأحمر على الظرف */
+.envelope .red-ribbon {
+  position: absolute;
+  width: 100%;
+  height: 12px;
+  background: #c0392b;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 22;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* الشريط العمودي */
+.envelope .red-ribbon-vertical {
+  position: absolute;
+  width: 12px;
+  height: 100%;
+  background: #c0392b;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+}
+
+/* عقدة الشريط في المنتصف */
+.envelope .ribbon-knot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #a93226;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 23;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.envelope .ribbon-knot::before,
+.envelope .ribbon-knot::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 12px;
+  background: #c0392b;
+  top: 50%;
+  border-radius: 20px;
+}
+
+.envelope .ribbon-knot::before {
+  left: -20px;
+  transform: translateY(-50%) rotate(-20deg);
+}
+
+.envelope .ribbon-knot::after {
+  right: -20px;
+  transform: translateY(-50%) rotate(20deg);
+}
+
+/* ختم الظرف */
+.envelope::after {
+  content: '📧';
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 30px;
+  opacity: 0.6;
+  z-index: 22;
+}
+
+/* نص على الظرف */
+.envelope-text {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #a0824a;
+  font-family: 'Cairo', sans-serif;
+  z-index: 22;
+  background: rgba(255,255,200,0.5);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+/* الظرف بعد الفتح */
+.scene.envelope-opened .envelope {
+  transform: translateY(-150px) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============= البطاقة (تظهر بعد فتح الظرف) ============= */
+.card {
+  position: relative;
+  width: 450px;
+  height: 580px;
+  background: linear-gradient(145deg, #fffaf2, #fff5e8);
+  border-radius: 35px 20px 45px 25px;
+  z-index: 5;
+  box-shadow: 0 30px 50px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,200,0.8);
+  padding: 18px;
+  border: 1px solid rgba(180,150,100,0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8) translateY(50px);
+  transition: all 0.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+  pointer-events: none;
+}
+
+/* البطاقة تظهر بعد فتح الظرف */
+.scene.envelope-opened .card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* ============= الصور (جميعها - 10 صور الآن) ============= */
+.item {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  z-index: 10;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+  transition: all 0.85s cubic-bezier(0.34, 1.2, 0.64, 1);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* الصور تظهر مع البطاقة */
+.scene.envelope-opened .item {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* بعد الضغطة الثانية - الصور تتناثر بزوايا ومواضع جديدة (10 صور متناسقة) */
+/* الزاوية اليسرى العلوية */
+.scene.card-opened .i1 {
+  top: 8px;
+  left: 8px;
+  transform: rotate(-22deg) scale(0.9);
+  opacity: 0.85;
+}
+
+/* الزاوية اليمنى العلوية */
+.scene.card-opened .i2 {
+  top: 8px;
+  right: 8px;
+  left: auto;
+  transform: rotate(18deg) scale(0.92);
+  opacity: 0.85;
+}
+
+/* الجانب الأيسر - أعلى */
+.scene.card-opened .i3 {
+  top: 30%;
+  left: 5px;
+  transform: translateY(-50%) rotate(-15deg) scale(0.88);
+  opacity: 0.85;
+}
+
+/* الجانب الأيمن - أعلى */
+.scene.card-opened .i4 {
+  top: 30%;
+  right: 5px;
+  left: auto;
+  transform: translateY(-50%) rotate(15deg) scale(0.88);
+  opacity: 0.85;
+}
+
+/* الجانب الأيسر - أسفل */
+.scene.card-opened .i5 {
+  top: 65%;
+  left: 5px;
+  transform: translateY(-50%) rotate(-18deg) scale(0.89);
+  opacity: 0.85;
+}
+
+/* الجانب الأيمن - أسفل */
+.scene.card-opened .i6 {
+  top: 65%;
+  right: 5px;
+  left: auto;
+  transform: translateY(-50%) rotate(18deg) scale(0.89);
+  opacity: 0.85;
+}
+
+/* الزاوية اليسرى السفلية */
+.scene.card-opened .i7 {
+  bottom: 8px;
+  left: 8px;
+  top: auto;
+  transform: rotate(-20deg) scale(0.9);
+  opacity: 0.85;
+}
+
+/* الزاوية اليمنى السفلية */
+.scene.card-opened .i8 {
+  bottom: 8px;
+  right: 8px;
+  left: auto;
+  top: auto;
+  transform: rotate(20deg) scale(0.9);
+  opacity: 0.85;
+}
+
+/* أعلى المنتصف */
+.scene.card-opened .i9 {
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg) scale(0.87);
+  opacity: 0.85;
+}
+
+/* أسفل المنتصف */
+.scene.card-opened .i10 {
+  bottom: 5px;
+  left: 50%;
+  top: auto;
+  transform: translateX(-50%) rotate(8deg) scale(0.87);
+  opacity: 0.85;
+}
+
+/* الرسالة */
+#message {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: 0.8s cubic-bezier(0.34, 1.2, 0.64, 1);
+  text-align: center;
+  line-height: 1.5;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+/* الرسالة تظهر بعد الضغطة الثانية */
+.scene.card-opened #message {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#message::-webkit-scrollbar { width: 3px; }
+#message::-webkit-scrollbar-track { background: #f0e0c0; border-radius: 10px; }
+#message::-webkit-scrollbar-thumb { background: #d4a11e; border-radius: 10px; }
+
+.grad-title {
+  font-size: 24px; font-weight: 800;
+  background: linear-gradient(135deg, #c68b1f, #f5c542, #d4a11e);
+  background-clip: text; -webkit-background-clip: text;
+  color: transparent; margin: 5px 0;
+}
+.stars { font-size: 18px; letter-spacing: 5px; color: #d4a11e; margin: 6px 0; }
+.message-text p { margin: 7px 0; font-size: 14px; color: #3a2a1a; font-weight: 500; line-height: 1.5; }
+.message-text strong { color: #b45f1b; font-size: 14px; }
+.message-text {
+  background: rgba(255,245,215,0.7);
+  padding: 12px; border-radius: 35px 18px 35px 18px; margin: 6px 0;
+}
+.signature {
+  margin-top: 10px; font-style: italic; color: #b47c2e;
+  border-top: 1px dashed #f3cd81; padding-top: 10px; font-size: 12px;
+}
+.signature span { font-size: 15px; letter-spacing: 1px; }
+
+.click-hint {
+  position: absolute; bottom: 14px; left: 0; right: 0;
+  text-align: center; font-size: 12px; color: #b8925a;
+  background: rgba(0,0,0,0.1); width: fit-content; margin: 0 auto;
+  padding: 5px 14px; border-radius: 40px;
+  z-index: 15; pointer-events: none; font-weight: 500;
+}
+
+/* اهتزاز للصور */
+.shake {
+  animation: shakeAnim 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes shakeAnim {
+  0%   { transform: translate(-50%,-50%) scale(1) rotate(0deg); }
+  20%  { transform: translate(-46%,-54%) scale(1.1) rotate(8deg); }
+  40%  { transform: translate(-54%,-46%) scale(1.1) rotate(-8deg); }
+  60%  { transform: translate(-47%,-53%) scale(1.05) rotate(5deg); }
+  80%  { transform: translate(-53%,-47%) scale(1.05) rotate(-5deg); }
+  100% { transform: translate(-50%,-50%) scale(1) rotate(0deg); }
+}
+
+/* تلميح على الظرف */
+.envelope-hint {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #c9ae7a;
+  background: rgba(0,0,0,0.5);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px 18px;
+  border-radius: 40px;
+  backdrop-filter: blur(6px);
+  z-index: 25;
+  pointer-events: none;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  
+  <!-- الظرف المقفل مع شريط أحمر -->
+  <div class="envelope" id="envelope">
+    <div class="red-ribbon"></div>
+    <div class="red-ribbon-vertical"></div>
+    <div class="ribbon-knot"></div>
+  </div>
+  
+  <!-- البطاقة (تظهر بعد فتح الظرف) -->
+  <div class="card">
+    <div id="message">
+      <div class="stars">⭐ ✨ ⭐ ✨ ⭐</div>
+      <div class="grad-title">🎓 Class of 2026 🎓</div>
+      <div class="stars">★ ✰ ★ ✰ ★</div>
+      <div class="message-text">
+        <p>💛 <strong>My Graduate,</strong> 💛</p>
+        <p>كل يوم تغيرين أكثر من حلمك..<br>وكل خطوة سر على طريق إنجاز الختم.</p>
+        <p>اليوم مو مجرد نهاية مرحلة ..<br>هو <strong>بداية لأحلى الفرص</strong></p>
+        <p>✨ أنا فخورة فيك، بقوتك وبحلمك<br>وبكل محطة ما استسلمتِ فيها ✨</p>
+        <p><strong>⭐ تستاهل كل الفرح ⭐</strong><br>هذا التخرج أول الإنجازات الكبيرة ❤️</p>
+      </div>
+      <div class="signature">
+        <span>💌 With love & pride — إسمك 💌</span><br>
+        To: Our Amazing Graduate
+      </div>
+      <div class="stars">⭐ 🌟 ⭐ 🌟 ⭐</div>
+    </div>
+  </div>
+
+  <!-- الصور الأصلية 6 صور (تحتفظ بنفس الروابط) -->
+  <img src="https://i.postimg.cc/QMhFV2ZK/lqtt-shasht-2026-04-11-001853-removebg-preview.png" class="item i1" alt="زينة تخرج">
+  <img src="https://i.postimg.cc/JzwDCyTn/pngtree-golden-2026-text-shining-brightly-with-a-celebratory-vibe-png-image-14726011-removebg-previe.png" class="item i2" alt="2026 ذهبي">
+  <img src="https://i.postimg.cc/wxGRF4Ln/pngtree-class-of-2026-graduation-design-with-bold-numbers-and-cap-png-image-17367576-removebg-previe.png" class="item i3" alt="قبعة تخرج 2026">
+  <img src="https://i.postimg.cc/ZR9ycNbQ/C4jk7Xb-NSN2r-Izyr-RE4z-Nu-D5WATg-ERJDBwvn8kc3-removebg-preview.png" class="item i4" alt="شهادة تخرج">
+  <img src="https://i.postimg.cc/wxGRF4Ln/pngtree-class-of-2026-graduation-design-with-bold-numbers-and-cap-png-image-17367576-removebg-previe.png" class="item i5" alt="كلاس 2026">
+  <img src="https://i.postimg.cc/sgSWMPB7/f05b6ff9-5ad3-4e9c-ac92-af78f4ec4be6-thumbnail-1000x1000-removebg-preview.png" class="item i6" alt="نجوم تخرج">
+
+  <!-- ========== 4 صور جديدة (زودتها هنا، أضف روابطك بدلاً من الأمثلة) ========== -->
+  <!-- الصورة 7: رمز تخرج أو زهور أو بالون -->
+  <img src="https://i.postimg.cc/kGhfD1rL/0d4cff46-c0e8-431d-ad8c-e2ccde648997-removebg-preview.png" class="item i7" alt="بالونات تخرج">
+  <!-- الصورة 8: ميدالية أو شعار فرح -->
+  <img src="https://i.postimg.cc/hG9yM1x6/5f19e95b-9408-4724-911b-d2c0fa107125-removebg-preview.png" class="item i8" alt="ميدالية ذهبية">
+  <!-- الصورة 9: نجمة سحرية أو قلادة تخرج -->
+  <img src="https://i.postimg.cc/dVZSZY0s/b453765b-4c69-4058-a158-bd9f6f71a46a-removebg-preview.png" class="item i9" alt="نجمة متألقة">
+  <!-- الصورة 10: باقة زهور تخرج رمزية -->
+  <img src="https://i.postimg.cc/44w0rPMg/9c0ff6df-6af4-46b5-baf0-26e5c5a6a500-removebg-preview.png" class="item i10" alt="باقة ورد تخرج">
+
+</div>
+
+<script>
+let step = 0; // 0: الظرف مقفل, 1: الظرف مفتوح والبطاقة ظاهرة, 2: تم التناثر
+
+function handleClick(e) {
+  const scene = document.getElementById('scene');
+  
+  if (step === 0) {
+    // الضغطة الأولى: فتح الظهور وإظهار البطاقة
+    scene.classList.add('envelope-opened');
+    step = 1;
+  } 
+  else if (step === 1) {
+    // الضغطة الثانية: تناثر جميع الصور (10 صور) مع ظهور الرسالة
+    
+    // إضافة اهتزاز لجميع الصور
+    const items = document.querySelectorAll('.item');
+    items.forEach(el => el.classList.add('shake'));
+    
+    setTimeout(() => {
+      items.forEach(el => el.classList.remove('shake'));
+      scene.classList.add('card-opened');
+      step = 2;
+    }, 450);
+  }
+}
+
+document.getElementById('scene').addEventListener('click', handleClick);
+</script>
+</body>
+</html>
